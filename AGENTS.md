@@ -12,7 +12,7 @@
 
 - Открыть корень проекта в Unity 2021.3.45f2 и сцену `Assets/Scenes/SampleScene.unity`.
 - Управление в Play Mode: WASD, мышь, Space, Shift, Ctrl.
-- `Assets/ModularFirstPersonController/DemoScene/Demo.unity` — демо стороннего контроллера, не основная сцена.
+- `Assets/Assets/ModularFirstPersonController/DemoScene/Demo.unity` — демо стороннего контроллера, не основная сцена.
 - Автотестов и CI нет: `com.unity.test-framework` установлен, но тестовых сборок нет. Не утверждать, что «тесты прошли».
 - Проверка компиляции при закрытом редакторе:
   `"C:\Program Files\Unity\Hub\Editor\2021.3.45f2\Editor\Unity.exe" -batchmode -quit -projectPath "C:\Users\Ember\labirint" -logFile -`
@@ -20,15 +20,15 @@
 
 ## Архитектура
 
-- `Assets/RoomLevelGenerator.cs` — генератор уровня. Строит план по фронту дверей от клетки `(0,0)`, подбирает поворот комнаты под стык проёмов, не допускает пересечений. Уровень создаётся **в edit mode** и сохраняется в сцене; автогенерации в runtime нет.
+- `Assets/Scripts/RoomLevelGenerator.cs` — генератор уровня. Строит план по фронту дверей от клетки `(0,0)`, подбирает поворот комнаты под стык проёмов, не допускает пересечений. Уровень создаётся **в edit mode** и сохраняется в сцене; автогенерации в runtime нет.
 - Стартовая комната одновременно служит финишем и всеми тупиками. Финишем помечается самый удалённый от старта тупик.
 - `Assets/Editor/RoomLevelGeneratorEditor.cs` — кастомный инспектор. Он ищет поля по строковым именам через `FindProperty`; при переименовании `[SerializeField]` в генераторе нужно обновить имена здесь, иначе инспектор молча сломается.
-- `Assets/ModularFirstPersonController/.../FirstPersonController.cs` — сторонний FPS-контроллер (Jess Case, v1.0.1) на `Rigidbody`. Не переписывать без необходимости; его кастомный редактор находится в том же файле.
-- В сцене корневой объект `Start` содержит `RoomLevelGenerator`; сгенерированный уровень — его дочерний объект `Generated Level [...]`. Не путать с префабом `Assets/Старт.prefab`.
-- Комнаты: `Старт`, `Право` (поворот), `Коридор`, `Перекресток`, `Развилка`. `Assets/Финиш.prefab` существует, но генератор его не использует.
-- `Assets/Bullet.cs` — нефизическое движение пули по `transform.forward` с временем жизни.
-- `Assets/PhysicalBullet.cs` — физическая пуля: `Rigidbody.AddForce(..., ForceMode.VelocityChange)` при спавне; требует `Rigidbody`.
-- `Assets/Weapon.cs` — спавн пуль из дочерней точки `spawn`: одиночный огонь по `GetMouseButtonDown(0)`, автоматический — по `GetMouseButton(0)` с частотой `fireRate` выстрелов в секунду. Врагов пока нет.
+- `Assets/Assets/ModularFirstPersonController/.../FirstPersonController.cs` — сторонний FPS-контроллер (Jess Case, v1.0.1) на `Rigidbody`. Не переписывать без необходимости; его кастомный редактор находится в том же файле.
+- В сцене корневой объект `Start` содержит `RoomLevelGenerator`; сгенерированный уровень — его дочерний объект `Generated Level [...]`. Не путать с префабом `Assets/Prefabs/Старт.prefab`.
+- Комнаты: `Старт`, `Право` (поворот), `Коридор`, `Перекресток`, `Развилка` в `Assets/Prefabs`. `Финиш.prefab` существует, но генератор его не использует.
+- `Assets/Scripts/Bullet.cs` — нефизическое движение пули по `transform.forward` с временем жизни.
+- `Assets/Scripts/PhysicalBullet.cs` — физическая пуля: `Rigidbody.AddForce(..., ForceMode.VelocityChange)` при спавне; требует `Rigidbody`.
+- `Assets/Scripts/Weapon.cs` — спавн пуль из дочерней точки `spawn`: одиночный огонь по `GetMouseButtonDown(0)`, автоматический — по `GetMouseButton(0)` с частотой `fireRate` выстрелов в секунду. Параметр `spread` задаёт максимальный угол случайного отклонения точки спавна в градусах. Врагов пока нет.
 
 ## Генерация уровня: что легко нарушить
 

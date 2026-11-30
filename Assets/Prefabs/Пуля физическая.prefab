@@ -48,8 +48,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6de6068dd4c0d21beec3b18963947116, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 20
-  lifetime: 5
+  speed: 55
+  lifetime: 22
 --- !u!33 &2334685345906242434
 MeshFilter:
   m_ObjectHideFlags: 0

@@ -3,7 +3,8 @@ using UnityEngine;
 /// <summary>
 /// Спавнит пули из заданной точки.
 /// Одиночный режим стреляет по клику ЛКМ, автоматический — при зажатой ЛКМ
-/// с частотой fireRate выстрелов в секунду.
+/// с частотой fireRate выстрелов в секунду. Перед выстрелом точка спавна
+/// случайно поворачивается на угол spread и возвращается обратно.
 /// </summary>
 public class Weapon : MonoBehaviour
 {
@@ -20,6 +21,10 @@ public class Weapon : MonoBehaviour
 
     [SerializeField, Min(0.01f), Tooltip("Скорострельность в автоматическом режиме, выстрелов в секунду")]
     private float fireRate = 10f;
+
+    [Header("Рассеивание")]
+    [SerializeField, Min(0f), Tooltip("Максимальный угол отклонения пули от точки спавна, градусы")]
+    private float spread = 2f;
 
     private float nextShotTime;
 
@@ -53,11 +58,18 @@ public class Weapon : MonoBehaviour
         if (bulletPrefab == null || spawnPoint == null)
             return;
 
+        Quaternion originalRotation = spawnPoint.rotation;
+        Vector2 spreadOffset = Random.insideUnitCircle * spread;
+        spawnPoint.rotation = originalRotation * Quaternion.Euler(spreadOffset.y, spreadOffset.x, 0f);
+
         Instantiate(bulletPrefab, spawnPoint.position, spawnPoint.rotation);
+
+        spawnPoint.rotation = originalRotation;
     }
 
     private void OnValidate()
     {
         fireRate = Mathf.Max(0.01f, fireRate);
+        spread = Mathf.Max(0f, spread);
     }
 }
