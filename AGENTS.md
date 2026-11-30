@@ -27,6 +27,7 @@
 - В сцене корневой объект `Start` содержит `RoomLevelGenerator`; сгенерированный уровень — его дочерний объект `Generated Level [...]`. Не путать с префабом `Assets/Старт.prefab`.
 - Комнаты: `Старт`, `Право` (поворот), `Коридор`, `Перекресток`, `Развилка`. `Assets/Финиш.prefab` существует, но генератор его не использует.
 - `Assets/Bullet.cs` — нефизическое движение пули по `transform.forward` с временем жизни.
+- `Assets/PhysicalBullet.cs` — физическая пуля: `Rigidbody.AddForce(..., ForceMode.VelocityChange)` при спавне; требует `Rigidbody`.
 - `Assets/Weapon.cs` — спавн пуль из дочерней точки `spawn`: одиночный огонь по `GetMouseButtonDown(0)`, автоматический — по `GetMouseButton(0)` с частотой `fireRate` выстрелов в секунду. Врагов пока нет.
 
 ## Генерация уровня: что легко нарушить
