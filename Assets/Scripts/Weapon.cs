@@ -28,6 +28,8 @@ public class Weapon : MonoBehaviour
 
     private float nextShotTime;
 
+    [SerializeField] private Recoil recoil;
+
     private void Awake()
     {
         if (bulletPrefab == null)
@@ -44,6 +46,7 @@ public class Weapon : MonoBehaviour
             if (Input.GetMouseButton(0) && Time.time >= nextShotTime)
             {
                 Fire();
+                
                 nextShotTime = Time.time + 1f / Mathf.Max(0.01f, fireRate);
             }
         }
@@ -55,6 +58,7 @@ public class Weapon : MonoBehaviour
 
     private void Fire()
     {
+        recoil.Fire();
         if (bulletPrefab == null || spawnPoint == null)
             return;
 
