@@ -50,7 +50,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   speed: 55
-  lifetime: 11
+  lifetime: 5
+  explosive: {fileID: 1779881074926358, guid: 7fdda3c6252719d43af5893ff316daa6, type: 3}
+  surfaceOffset: 2
+  explosionLifetime: 2
 --- !u!33 &2334685345906242434
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -66,7 +69,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 567908614204551735}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -109,7 +112,7 @@ SphereCollider:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 567908614204551735}
   m_Material: {fileID: 13400000, guid: 6120cc926327403468fc240236fc4a0d, type: 2}
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.5
@@ -183,6 +186,74 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3751194390686099592, guid: 03f5309a3f9eca94e8389702112e932c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8370032822074706874, guid: 03f5309a3f9eca94e8389702112e932c, type: 3}
+      propertyPath: m_Time
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8370032822074706874, guid: 03f5309a3f9eca94e8389702112e932c, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8370032822074706874, guid: 03f5309a3f9eca94e8389702112e932c, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: c88ca1bc68a115245ac71eff2c085470, type: 2}
+    - target: {fileID: 8370032822074706874, guid: 03f5309a3f9eca94e8389702112e932c, type: 3}
+      propertyPath: m_Parameters.colorGradient.atime0
+      value: 33924
+      objectReference: {fileID: 0}
+    - target: {fileID: 8370032822074706874, guid: 03f5309a3f9eca94e8389702112e932c, type: 3}
+      propertyPath: m_Parameters.colorGradient.atime1
+      value: 65535
+      objectReference: {fileID: 0}
+    - target: {fileID: 8370032822074706874, guid: 03f5309a3f9eca94e8389702112e932c, type: 3}
+      propertyPath: m_Parameters.colorGradient.atime2
+      value: 65535
+      objectReference: {fileID: 0}
+    - target: {fileID: 8370032822074706874, guid: 03f5309a3f9eca94e8389702112e932c, type: 3}
+      propertyPath: m_Parameters.colorGradient.ctime0
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8370032822074706874, guid: 03f5309a3f9eca94e8389702112e932c, type: 3}
+      propertyPath: m_Parameters.colorGradient.key0.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8370032822074706874, guid: 03f5309a3f9eca94e8389702112e932c, type: 3}
+      propertyPath: m_Parameters.colorGradient.key0.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8370032822074706874, guid: 03f5309a3f9eca94e8389702112e932c, type: 3}
+      propertyPath: m_Parameters.colorGradient.key0.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8370032822074706874, guid: 03f5309a3f9eca94e8389702112e932c, type: 3}
+      propertyPath: m_Parameters.colorGradient.key0.r
+      value: 0.8848218
+      objectReference: {fileID: 0}
+    - target: {fileID: 8370032822074706874, guid: 03f5309a3f9eca94e8389702112e932c, type: 3}
+      propertyPath: m_Parameters.colorGradient.key1.a
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8370032822074706874, guid: 03f5309a3f9eca94e8389702112e932c, type: 3}
+      propertyPath: m_Parameters.colorGradient.key2.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8370032822074706874, guid: 03f5309a3f9eca94e8389702112e932c, type: 3}
+      propertyPath: m_Parameters.colorGradient.m_NumAlphaKeys
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8370032822074706874, guid: 03f5309a3f9eca94e8389702112e932c, type: 3}
+      propertyPath: m_Parameters.widthCurve.m_Curve.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8370032822074706874, guid: 03f5309a3f9eca94e8389702112e932c, type: 3}
+      propertyPath: m_Parameters.widthCurve.m_Curve.Array.data[1].time
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8370032822074706874, guid: 03f5309a3f9eca94e8389702112e932c, type: 3}
+      propertyPath: m_Parameters.widthCurve.m_Curve.Array.data[1].value
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
