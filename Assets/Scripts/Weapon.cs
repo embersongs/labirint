@@ -29,6 +29,10 @@ public class Weapon : MonoBehaviour
     private float nextShotTime;
 
     [SerializeField] private Recoil recoil;
+    [SerializeField] private GameObject fireVFX;
+
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip shootSound;
 
     private void Awake()
     {
@@ -58,7 +62,12 @@ public class Weapon : MonoBehaviour
 
     private void Fire()
     {
-        recoil.Fire();
+        recoil.Fire();  
+
+        GameObject effect = Instantiate(fireVFX, spawnPoint.position, transform.rotation, transform);
+        audioSource.PlayOneShot(shootSound);
+        Destroy(effect, 0.2f);
+
         if (bulletPrefab == null || spawnPoint == null)
             return;
 
